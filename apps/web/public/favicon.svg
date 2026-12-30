@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <title>Hephaestus</title>
+  <defs>
+    <linearGradient id="hp-ember" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7c062"/>
+      <stop offset="1" stop-color="#c6761d"/>
+    </linearGradient>
+    <radialGradient id="hp-glow" cx="0.5" cy="0.9" r="0.75">
+      <stop offset="0" stop-color="#ff8c2e" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff8c2e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo: cuadrado redondeado — fragua al rojo -->
+  <rect width="100" height="100" rx="22" fill="#160c05"/>
+  <!-- Resplandor de la brasa -->
+  <ellipse cx="50" cy="78" rx="34" ry="20" fill="url(#hp-glow)"/>
+
+  <!-- Martillo cruzado (acero cálido) que golpea -->
+  <g stroke="#e9d6b4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.92">
+    <!-- mango -->
+    <line x1="64" y1="20" x2="40" y2="44"/>
+    <!-- cabeza -->
+    <rect x="58.5" y="12.5" width="18" height="11" rx="2.5" transform="rotate(-45 67.5 18)" fill="#e9d6b4"/>
+  </g>
+
+  <!-- Yunque (brasa) -->
+  <g fill="url(#hp-ember)">
+    <!-- cara superior -->
+    <rect x="27" y="50" width="42" height="9" rx="2.5"/>
+    <!-- cuerno izquierdo -->
+    <path d="M27 50 L13 55 L27 59 Z"/>
+    <!-- cuello -->
+    <path d="M35 59 H61 L55 70 H41 Z"/>
+    <!-- base -->
+    <rect x="30" y="69" width="36" height="7.5" rx="2.5"/>
+  </g>
+  <!-- Filo brillante de la cara -->
+  <line x1="29" y1="51.5" x2="67" y2="51.5" stroke="#ffe3a8" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Chispas saltando -->
+  <circle cx="46" cy="44" r="1.9" fill="#ffd08a"/>
+  <circle cx="54" cy="40" r="1.5" fill="#39d5c8"/>
+  <circle cx="40" cy="39" r="1.3" fill="#ffb14a"/>
+  <circle cx="58" cy="46" r="1.2" fill="#ffd08a" opacity="0.8"/>
+
+  <!-- Destellos de taller -->
+  <circle cx="12" cy="20" r="0.9" fill="#ff8c2e" opacity="0.5"/>
+  <circle cx="88" cy="30" r="0.9" fill="#ffd08a" opacity="0.4"/>
+</svg>

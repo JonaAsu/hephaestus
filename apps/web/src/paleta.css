@@ -1,0 +1,153 @@
+/*
+ * Paleta de la aplicación: la propia (`fragua`: azul noche y ámbar) y sus dos alternativas, clara y oscura. Los nombres de
+ * los colores son fijos y cambian los valores: así el resto de la interfaz no sabe de temas. `amber` es el color de
+ * identidad, SOLO como relleno, borde o foco; como texto usa `amber-text`, que contrasta en los tres. Letra del sistema:
+ * la app no hace pedidos a terceros.
+ */
+@theme static {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-canvas: #0e1116;
+  --color-panel: #11151c;
+  --color-card: #161b23;
+  --color-raised: #1b222c;
+  --color-overlay: #1d2530;
+  --color-overlay-strong: #2a3340;
+  --color-line: #222b36;
+  --color-line-strong: #2a3340;
+  --color-field: #3a4656;
+  --color-ink: #e8edf4;
+  --color-ink-soft: #a9b4c2;
+  --color-ink-mute: #8794a6;
+  --color-amber: #f0a63c;
+  --color-on-amber: #1a1206;
+  --color-amber-soft: #f2ba66;
+  --color-amber-deep: #c6761d;
+  --color-amber-bg: #2a1f0e;
+  --color-amber-text: #f0a63c;
+  --color-focus: #f0a63c;
+  --color-ok: #6fdc9a;
+  --color-ok-bg: #132219;
+  --color-warn: #f0b957;
+  --color-warn-bg: #2a1f0a;
+  --color-bad: #ff9b9b;
+  --color-bad-bg: #2a1618;
+  --color-run: #39d5c8;
+  --color-run-bg: #0d2627;
+  --color-alta: #ffb48a;
+  --color-lista: #7fb5ff;
+  --color-revision: #c5a3ff;
+  --color-claude: #ecaf8e;
+  --color-codex: #7fe0b8;
+  --color-qwen: #c9a6ff;
+  --color-gemini: #a8b4ff;
+  --color-opencode: #7fb5ff;
+  --color-agente-1: #f2ba66;
+  --color-agente-2: #7fb5ff;
+  --color-agente-3: #ff9bd0;
+  --color-agente-4: #9be37f;
+  --color-agente-5: #6fd0e0;
+
+  /* `text-amber` y `text-amber-soft` se leen como texto: van con el tono que contrasta. */
+  --text-color-amber: var(--color-amber-text);
+  --text-color-amber-soft: #f2ba66;
+  --breakpoint-lateral: 64.0625rem;
+}
+
+:root {
+  color-scheme: dark;
+  /* Cuánto queda del color propio de un dominio cuando se usa como texto (`legible()`). */
+  --color-propio: 100%;
+  /* Fondo de la miniatura del tema propio en Preferencias: el mismo aunque haya otro elegido. */
+  --miniatura-fragua: #0e1116;
+}
+
+[data-tema='claro'] {
+  --text-color-amber-soft: var(--color-amber-text);
+  color-scheme: light;
+  --color-propio: 42%;
+  --color-canvas: #ffffff;
+  --color-panel: #f2f2f7;
+  --color-card: #f2f2f7;
+  --color-raised: #ffffff;
+  --color-overlay: #e5e5ea;
+  --color-overlay-strong: #d1d1d6;
+  --color-line: #e5e5ea;
+  --color-line-strong: #c7c7cc;
+  --color-field: #808086;
+  --color-ink: #000000;
+  --color-ink-soft: #3c3c43;
+  --color-ink-mute: #636368;
+  --color-amber: #f0a63c;
+  --color-on-amber: #1a1206;
+  --color-amber-soft: #f2ba66;
+  --color-amber-deep: #7a4a00;
+  --color-amber-bg: #fdf0d9;
+  --color-amber-text: #7a4a00;
+  --color-focus: #a86400;
+  --color-ok: #1a6b2d;
+  --color-ok-bg: #eaf7ee;
+  --color-warn: #855600;
+  --color-warn-bg: #fff4d6;
+  --color-bad: #b3123c;
+  --color-bad-bg: #fdecf0;
+  --color-run: #0040dd;
+  --color-run-bg: #ebf0fd;
+  --color-alta: #9a3b00;
+  --color-lista: #1d5bb8;
+  --color-revision: #6b3fb0;
+  --color-claude: #8a4a22;
+  --color-codex: #0f6b4a;
+  --color-qwen: #6b3fb0;
+  --color-gemini: #4338ca;
+  --color-opencode: #1d5bb8;
+  --color-agente-1: #7a5200;
+  --color-agente-2: #1d5bb8;
+  --color-agente-3: #a8286f;
+  --color-agente-4: #3f6b12;
+  --color-agente-5: #0b6477;
+}
+
+[data-tema='oscuro'] {
+  --color-canvas: #000000;
+  --color-panel: #1c1c1e;
+  --color-card: #1c1c1e;
+  --color-raised: #1c1c1e;
+  --color-overlay: #2c2c2e;
+  --color-overlay-strong: #3a3a3c;
+  --color-line: #38383a;
+  --color-line-strong: #545458;
+  --color-field: #8e8e93;
+  --color-ink: #ffffff;
+  --color-ink-soft: #c7c7cc;
+  --color-ink-mute: #a0a0a7;
+  --color-amber: #f0a63c;
+  --color-on-amber: #1a1206;
+  --color-amber-soft: #f2ba66;
+  --color-amber-deep: #c6761d;
+  --color-amber-bg: #2a1f0e;
+  --color-amber-text: #f0a63c;
+  --color-focus: #f0a63c;
+  --color-ok: #30d158;
+  --color-ok-bg: #0f2a17;
+  --color-warn: #ffd60a;
+  --color-warn-bg: #2b2405;
+  --color-bad: #ff8fa3;
+  --color-bad-bg: #3d101c;
+  --color-run: #64b5ff;
+  --color-run-bg: #0a1e33;
+  --color-alta: #ffb48a;
+  --color-lista: #7fb5ff;
+  --color-revision: #c5a3ff;
+  --color-claude: #ecaf8e;
+  --color-codex: #7fe0b8;
+  --color-qwen: #c9a6ff;
+  --color-gemini: #a8b4ff;
+  --color-opencode: #7fb5ff;
+  --color-agente-1: #f2ba66;
+  --color-agente-2: #7fb5ff;
+  --color-agente-3: #ff9bd0;
+  --color-agente-4: #9be37f;
+  --color-agente-5: #6fd0e0;
+}

@@ -1,0 +1,12 @@
+# Falsos positivos revisados a mano: valores ficticios de los tests de redacción y de entorno (no son secretos).
+# Uno por huella (archivo:regla:línea), así un secreto real nuevo en un test se sigue detectando.
+apps/server/src/adapters.test.ts:generic-api-key:111
+apps/server/src/services/approval-service.test.ts:curl-auth-header:250
+apps/server/src/services/run-service.test.ts:generic-api-key:244
+packages/core/src/agent-env.test.ts:generic-api-key:12
+packages/core/src/agent-env.test.ts:jwt:45
+packages/core/src/config.test.ts:generic-api-key:57
+packages/core/src/redact.test.ts:github-pat:7
+packages/core/src/redact.test.ts:stripe-access-token:10
+packages/core/src/redact.test.ts:stripe-access-token:11
+packages/core/src/redact.test.ts:stripe-access-token:50

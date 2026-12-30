@@ -1,0 +1,1 @@
+ALTER TABLE "tasks" ADD COLUMN "pedir_sugerencias" boolean DEFAULT false NOT NULL;

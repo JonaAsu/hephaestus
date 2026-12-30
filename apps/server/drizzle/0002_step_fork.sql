@@ -1,0 +1,1 @@
+ALTER TABLE `task_steps` ADD `fork` integer DEFAULT false NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "tasks" ADD COLUMN "aislar" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `project_maps` ADD `descripciones` text DEFAULT '{}' NOT NULL;

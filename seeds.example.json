@@ -1,0 +1,28 @@
+{
+  "dominios": [
+    {
+      "nombre": "Trabajo",
+      "color": "#7fb5ff",
+      "proyectos": [
+        {
+          "nombre": "mi-api",
+          "descripcion": "Ejemplo: una API con su frontend",
+          "componentes": [
+            { "nombre": "api", "tipo": "api", "cwd": "/ruta/a/mi-api", "url": "http://localhost:8313", "verificacion": "pnpm test" },
+            { "nombre": "web", "tipo": "front", "cwd": "/ruta/a/mi-web" }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Personal",
+      "color": "#c9a6ff",
+      "proyectos": [
+        {
+          "nombre": "side-project",
+          "componentes": [{ "nombre": "app", "tipo": "otro", "cwd": "/ruta/a/side-project" }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE `tasks` ADD `aislar` integer DEFAULT false NOT NULL;

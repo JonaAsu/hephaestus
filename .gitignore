@@ -1,0 +1,31 @@
+node_modules/
+dist/
+dist-release/
+coverage/
+.env
+.env.*
+!.env.example
+
+# Base de datos local y sus archivos auxiliares (SQLite WAL)
+*.db
+*.db-wal
+*.db-shm
+*.db.bak
+data/
+
+# Configuración y datos reales del dueño (los *.example.* sí se versionan)
+agents.json
+seeds.json
+opencode.json
+fixtures/raw/
+
+# Logs
+logs/
+*.log
+
+.DS_Store
+.vscode/
+.idea/
+
+# Términos propios que la revisión de privacidad debe bloquear (uno por línea)
+.privacy-denylist

@@ -1,0 +1,45 @@
+name: Error
+description: Algo no funciona como dice la documentación.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de pegar logs o salidas, borrá claves, tokens, rutas y nombres de tus proyectos.
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: Qué pasó
+      description: Qué hiciste, qué esperabas y qué pasó en cambio.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo
+      placeholder: |
+        1. …
+        2. …
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: La que muestra Configuración (o `package.json`).
+      placeholder: 1.26.1
+    validations:
+      required: true
+  - type: dropdown
+    id: agente
+    attributes:
+      label: Agente involucrado
+      options: [Ninguno, Claude Code, Codex, Qwen Code, OpenCode]
+  - type: input
+    id: entorno
+    attributes:
+      label: Sistema y Node
+      placeholder: macOS 15, Node 22.x, pnpm 12.x
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o salida (sin secretos)
+      render: text

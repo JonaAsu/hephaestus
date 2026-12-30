@@ -1,0 +1,1 @@
+ALTER TABLE `tasks` ADD `pedir_sugerencias` integer DEFAULT false NOT NULL;

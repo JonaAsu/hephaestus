@@ -1,0 +1,1 @@
+ALTER TABLE "tasks" ADD COLUMN "usar_mapa" boolean DEFAULT false NOT NULL;

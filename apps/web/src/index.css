@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@import './paleta.css';
+
+:root {
+  --lateral: 18.75rem;
+  --lateral-cerrado: 4.875rem;
+}
+
+/* Densidad compacta: achica los espacios de toda la interfaz. Con el dedo no, los botones quedarían chicos. */
+@media (pointer: fine) {
+  [data-densidad='compacta'] {
+    --spacing: 0.215rem;
+  }
+}
+
+[data-subrayar='si'] a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+[data-movimiento='reducido'] *,
+[data-movimiento='reducido'] *::before,
+[data-movimiento='reducido'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* En el celular `100%` es la pantalla CON la barra del navegador: lo de abajo queda tapado y el gesto de esconderla no
+   existe (la página no scrollea). `dvh` sigue a la parte visible. */
+@supports (height: 100dvh) {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+  }
+}
+
+/*
+ * La app es un layout de pantalla completa: cada panel scrollea POR DENTRO y la página nunca.
+ * Sin esto, cualquier elemento `position: absolute` dentro de un panel con scroll (p. ej. un `sr-only`
+ * para lectores de pantalla) se escapa del recorte del panel —su contenedor posicionado es la página—,
+ * y alarga el documento: al scrollear aparece un bloque vacío al final que no existe en el DOM.
+ * `#root` es el contenedor posicionado y recorta todo lo que se escape.
+ */
+body {
+  overflow: hidden;
+}
+
+#root {
+  position: relative;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* Una ruta o una dirección larga se parte antes que ensanchar el panel. */
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Un `fieldset` no se achica más que su contenido si no se le dice: con el texto grande ensanchaba el panel. */
+fieldset {
+  min-inline-size: 0;
+}
+
+/* Foco visible y consistente (accesibilidad por teclado). */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Un campo de texto o un selector muestra el foco en su propio borde (o en el del contenedor que lo envuelve), sin un segundo anillo. */
+input:not([type='checkbox'], [type='radio'], [type='range']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--color-focus);
+}
+label:has(> input[type='search']:focus-visible) {
+  border-color: var(--color-focus);
+}
+
+/* El borde de un campo separa por sí solo dónde se escribe: necesita más contraste que un divisor. */
+:is(input, textarea, select).border-line-strong:not(:focus-visible),
+label.border-line-strong:has(> input[type='search']:not(:focus-visible)) {
+  border-color: var(--color-field);
+}
+
+/* Barras de desplazamiento. Quien no entiende los pseudo-elementos usa el estándar: juntos, el estándar los anularía. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-line-strong);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ink-mute);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE `tasks` ADD `component_ids` text DEFAULT '[]' NOT NULL;

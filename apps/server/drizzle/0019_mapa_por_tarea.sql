@@ -1,0 +1,1 @@
+ALTER TABLE `tasks` ADD `usar_mapa` integer DEFAULT false NOT NULL;

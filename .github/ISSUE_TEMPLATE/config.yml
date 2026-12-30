@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reportar una vulnerabilidad
+    url: https://github.com/JonaAsu/hephaestus/security/advisories/new
+    about: No abras un issue público: usá un advisory privado (ver SECURITY.md).

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Hook pre-push: impide publicar por error lo que es privado.
+#
+# Activalo una vez por clon:  git config core.hooksPath scripts/git-hooks
+#
+# Bloquea el push si:
+#   1. algún ref de destino/origen es una rama privada (privado/*, archive/*) o un ref de archivo (refs/archive/*);
+#   2. se intenta publicar un tag que no sea de versión (vX.Y.Z);
+#   3. alguno de los commits que se enviarían (los que el remoto todavía no tiene) incluye archivos de configuración local
+#      (agents.json, seeds.json, opencode.json, .env, .privacy-denylist), aunque la rama tenga otro nombre;
+#
+set -euo pipefail
+
+PRIVATE_FILES='^(agents\.json|seeds\.json|opencode\.json|\.env|\.privacy-denylist)$'
+fail() { echo "✗ pre-push: $1" >&2; exit 1; }
+
+REMOTE_NAME="${1:-}"
+REMOTE_URL="${2:-}"
+zero=$(printf '0%.0s' {1..40})
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "${local_ref:-}" ] && continue
+  case "$remote_ref $local_ref" in
+    *refs/heads/privado/*|*refs/heads/archive/*|*refs/archive/*)
+      fail "'$local_ref' → '$remote_ref' es PRIVADO y no se publica." ;;
+  esac
+  case "$remote_ref" in
+    refs/tags/*) [[ "$remote_ref" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "el tag '$remote_ref' no es de versión (vX.Y.Z)." ;;
+  esac
+  [ "$local_sha" = "$zero" ] && continue   # borrar un ref remoto no publica contenido
+
+  # Commits que ESTE remoto aún no tiene (que otro remoto ya los tenga no dice nada de este): se revisa cada uno.
+  range=$(git rev-list "$local_sha" --not --remotes="$REMOTE_NAME")
+  for commit in $range; do
+    if git ls-tree -r --name-only "$commit" | grep -Eq "$PRIVATE_FILES"; then
+      fail "el commit ${commit:0:8} (en '$local_ref') contiene configuración local ($(git ls-tree -r --name-only "$commit" | grep -E "$PRIVATE_FILES" | tr '\n' ' '))."
+    fi
+  done
+done
+exit 0

@@ -1,0 +1,1 @@
+ALTER TABLE "project_maps" ADD COLUMN "descripciones" jsonb DEFAULT '{}'::jsonb NOT NULL;

@@ -1,0 +1,140 @@
+{
+  "agentes": [
+    {
+      "id": "claude",
+      "tipo": "claude",
+      "nombre": "Claude Code",
+      "modelos": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "esfuerzos": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "rolDefault": "implementar",
+      "auth": {
+        "modo": "suscripcion"
+      },
+      "api": {
+        "envKey": "ANTHROPIC_API_KEY"
+      },
+      "conexion": "cli"
+    },
+    {
+      "id": "codex",
+      "tipo": "codex",
+      "nombre": "Codex CLI",
+      "modelos": [
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-luna"
+      ],
+      "esfuerzos": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "rolDefault": "revisar",
+      "auth": {
+        "modo": "login-chatgpt"
+      },
+      "api": {
+        "envKey": "OPENAI_API_KEY"
+      },
+      "conexion": "cli"
+    },
+    {
+      "id": "qwen",
+      "tipo": "qwen",
+      "nombre": "Qwen Code",
+      "modelos": [
+        "qwen3-coder-plus"
+      ],
+      "esfuerzos": [],
+      "auth": {
+        "modo": "ninguna"
+      }
+    },
+    {
+      "id": "deepseek",
+      "tipo": "opencode",
+      "nombre": "DeepSeek (API)",
+      "runner": {
+        "provider": "deepseek"
+      },
+      "modelos": [
+        "deepseek-flash"
+      ],
+      "esfuerzos": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "auth": {
+        "modo": "api-key",
+        "envKey": "DEEPSEEK_API_KEY"
+      }
+    },
+    {
+      "id": "gemini",
+      "tipo": "opencode",
+      "nombre": "Gemini (API)",
+      "runner": {
+        "provider": "gemini",
+        "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai/"
+      },
+      "modelos": [
+        "gemini-3.5-flash",
+        "gemini-3.6-flash",
+        "gemini-3.1-pro-preview"
+      ],
+      "esfuerzos": [],
+      "auth": {
+        "modo": "api-key",
+        "envKey": "GEMINI_API_KEY"
+      }
+    },
+    {
+      "id": "grok",
+      "tipo": "opencode",
+      "nombre": "Grok (xAI)",
+      "runner": {
+        "provider": "xai",
+        "baseURL": "https://api.x.ai/v1"
+      },
+      "modelos": [
+        "grok-code-fast-1",
+        "grok-4.6"
+      ],
+      "esfuerzos": [],
+      "auth": {
+        "modo": "api-key",
+        "envKey": "XAI_API_KEY"
+      }
+    },
+    {
+      "id": "ollama",
+      "tipo": "opencode",
+      "nombre": "Ollama (local)",
+      "runner": {
+        "provider": "ollama",
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "modelos": [
+        "qwen3-coder:30b"
+      ],
+      "esfuerzos": [],
+      "auth": {
+        "modo": "ninguna"
+      }
+    }
+  ]
+}

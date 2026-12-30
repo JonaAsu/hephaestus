@@ -1,0 +1,22 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+# Cadena de suministro: no instalar versiones publicadas hace menos de 7 días (la ventana en que se suele detectar y
+# retirar un paquete comprometido), no aceptar una versión con menos garantías de procedencia que la anterior, y no
+# dejar que una dependencia transitiva venga de git/URL en vez del registro.
+minimumReleaseAge: 10080
+# Excepciones puntuales, siempre con motivo: el parche de un advisory vale más que la espera.
+minimumReleaseAgeExclude:
+  - body-parser@2.4.0 # corrige GHSA de DoS con cuerpos comprimidos (ver overrides)
+trustPolicy: no-downgrade
+# semver 6.3.1 es el parche de seguridad de la rama 6.x, publicado sin la procedencia que ya tenía la 7.x: falso positivo.
+trustPolicyExclude:
+  - semver@6.3.1
+blockExoticSubdeps: true
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+# Parches de seguridad sobre dependencias transitivas (pnpm audit). Quitar cuando el padre ya traiga la versión corregida.
+overrides:
+  body-parser: ^2.4.0
+  "@esbuild-kit/core-utils>esbuild": ^0.25.0

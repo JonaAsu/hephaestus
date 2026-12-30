@@ -1,0 +1,36 @@
+name: Prueba contra un CLI real
+description: Corriste `pnpm e2e:codex`, `e2e:qwen` o `e2e:opencode` y querés contar qué dio.
+labels: [agentes]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Codex, Qwen Code y OpenCode están implementados contra su documentación, pero no se verificaron contra sus CLIs reales. Tu salida ayuda a cerrarlo. Borrá claves y rutas antes de pegarla.
+  - type: dropdown
+    id: agente
+    attributes:
+      label: Agente
+      options: [Codex, Qwen Code, OpenCode]
+    validations:
+      required: true
+  - type: input
+    id: cli
+    attributes:
+      label: Versión del CLI
+      placeholder: salida de `codex --version`, `qwen --version` u `opencode --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: Resultado
+      options: [Pasó, Falló, Pasó con diferencias]
+    validations:
+      required: true
+  - type: textarea
+    id: salida
+    attributes:
+      label: Salida del e2e (sin secretos)
+      render: text
+    validations:
+      required: true
