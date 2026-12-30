@@ -17,6 +17,11 @@ export function privateDir(path: string): void {
   restrict(path, 0o700);
 }
 
+/** Cierra una carpeta si existe (con ella cerrada, lo de adentro tampoco se alcanza). */
+export function restrictDir(path: string): void {
+  if (existsSync(path)) restrict(path, 0o700);
+}
+
 /** Restringe un archivo si existe. */
 export function restrictFile(path: string): void {
   if (existsSync(path)) restrict(path, 0o600);

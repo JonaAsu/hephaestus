@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [1.91.7] - 2026-12-30
+
+### Security
+
+- Al arrancar también se cierra la carpeta de respaldos (`backups`, junto a la base): los hechos con versiones anteriores quedaban legibles para otros usuarios de la máquina.
+
 ## [1.91.6] - 2026-12-30
 
 ### Security

@@ -1,6 +1,6 @@
 {
   "name": "hephaestus",
-  "version": "1.91.6",
+  "version": "1.91.7",
   "private": true,
   "description": "Local dashboard to queue tasks and dispatch them to AI coding agents (Claude Code, Codex, Qwen Code, OpenCode providers).",
   "license": "AGPL-3.0-only",

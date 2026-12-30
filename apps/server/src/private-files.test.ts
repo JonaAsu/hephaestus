@@ -1,10 +1,10 @@
-import { chmodSync, mkdirSync, mkdtempSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { backupDatabase } from './db/backup';
 import { openDatabase } from './db/open';
-import { privateDir } from './private-files';
+import { privateDir, restrictDir } from './private-files';
 
 const modeOf = (path: string): string => (statSync(path).mode & 0o777).toString(8);
 const tmp = (): string => mkdtempSync(join(tmpdir(), 'aisd-permisos-'));
@@ -35,6 +35,14 @@ describe('permisos de los datos', () => {
     writeFileSync(`${url}.bak`, 'x', { mode: 0o644 });
     openDatabase({ driver: 'sqlite', url }).close();
     expect([modeOf(url), modeOf(`${url}.bak`), modeOf(dir)]).toEqual(['600', '600', '755']);
+  });
+
+  it('restrictDir cierra la carpeta que ya estaba y no crea la que falta', () => {
+    const dir = tmp();
+    mkdirSync(join(dir, 'backups'), { mode: 0o755 });
+    restrictDir(join(dir, 'backups'));
+    restrictDir(join(dir, 'falta'));
+    expect([modeOf(join(dir, 'backups')), existsSync(join(dir, 'falta'))]).toEqual(['700', false]);
   });
 
   it('privateDir crea la carpeta cerrada y cierra la que ya estaba', () => {
