@@ -117,7 +117,7 @@ describe('criterio F6: un proveedor OpenAI-compatible nuevo se suma SIN tocar c√
       adapters: createAdapters(config, silentLogger),
       bus: new RunEventBus(),
       logger: silentLogger,
-      processEnv: { PATH: process.env['PATH'] ?? '', MISTRAL_API_KEY: 'valor-secreto-123', OTRA_CLAVE: 'no-debe-pasar' },
+      processEnv: { PATH: process.env['PATH'] ?? '', MISTRAL_API_KEY: 'valor-secreto-123', OTRA_CLAVE: 'no-debe-pasar' }, // gitleaks:allow (valor ficticio)
       pollMs: 3_600_000,
     });
   });

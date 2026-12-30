@@ -6,6 +6,25 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [1.91.6] - 2026-12-30
+
+### Security
+
+- **Un repositorio con la configuración preparada podía ejecutar programas en tu máquina** al abrir su panel Git, crear una tarea aislada o aplicar y deshacer cambios. Cada llamada a git anula ahora los filtros y ganchos que declare el repositorio y la verificación de firmas, no entra en los submódulos y no usa la red. Clonar un repositorio no trae esa configuración; una carpeta copiada, sí.
+- La base, sus copias, los adjuntos y los diffs quedan legibles solo por tu usuario; al arrancar se corrigen los que ya estaban.
+- Dependencias al día: `ws`, `vite`, `cross-spawn`, `parse5`, `hono`, `semver`, `glob` y `minimatch`.
+
+### Changed
+
+- En el panel Git, un submódulo figura como cambiado solo si apunta a otro commit, no por cambios sin commitear adentro.
+- Una copia de una tarea aislada no pasa por los filtros del repositorio: con Git LFS configurado en él, trae los punteros.
+
+## [1.91.5] - 2026-12-30
+
+### Changed
+
+- Las versiones se publican en GitHub en `main`, sin ramas de prueba.
+
 ## [1.91.4] - 2026-12-30
 
 ### Changed

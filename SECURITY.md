@@ -24,7 +24,7 @@ Es una superficie de alto impacto aunque no esté expuesta a internet. El diseñ
 | Secretos en lo que escribe un agente (logs, resúmenes, diffs, permisos) | Redactor de secretos antes de guardar o mostrar; los archivos que parecen secretos (`.env`, claves) no entran en los diffs |
 | Salida de un agente que intenta ejecutar HTML/JS en la UI | Todo se muestra como texto; no se usa `innerHTML` |
 | Un agente que usa una herramienta que no le diste | Política de auto-aprobación; lo demás se pregunta (o se deniega) y vence solo |
-| Un repositorio hostil que hace ejecutar código al **servidor** (`core.fsmonitor`, filtros `clean`, hooks) | El servidor no usa `git add`: lista y hashea archivos con `--no-filters`, y anula `fsmonitor`/`hooksPath` en cada invocación de git |
+| Un repositorio hostil que hace ejecutar código al **servidor** desde su `.git/config` (`core.fsmonitor`, filtros, ganchos, programa de firmas, submódulos, remotos `ext::`) | Cada invocación de git anula los filtros y ganchos que declare el repositorio, `fsmonitor`, `hooksPath` y la verificación de firmas; no mira adentro de los submódulos y no usa la red. `git-hostil.test.ts` prueba cada camino con un repositorio preparado |
 | Un valor tipo `--yolo` como "modelo" que active un modo sin confirmaciones del CLI | Se rechaza todo valor que empiece con `-` (HTTP, servicios y adaptadores) |
 | Fórmulas en un CSV exportado (`=HYPERLINK(...)`) | Las celdas se neutralizan con un apóstrofo |
 | Claves de API escritas en archivos de configuración | Solo se aceptan referencias `{env:NOMBRE}` |
@@ -57,7 +57,7 @@ Estos son límites reales, decididos a conciencia o inherentes al diseño. Léel
 5. **Qwen Code recibe el prompt por argumentos de línea de comandos**, visible para otros usuarios locales con `ps`. Codex y OpenCode lo
    reciben por stdin o tras `--`.
 6. **Codex en modo «Automático» corre sin sandbox** (`danger-full-access`) y, si activás `usarConfigUsuario`, carga los servidores MCP y plugins de tu `~/.codex/config.toml` (p. ej. control del navegador o del equipo), que tampoco pasan por el sandbox. Por defecto el dashboard **no** carga ese archivo (`--ignore-user-config`).
-7. **Los datos están en claro en disco** (`data/dashboard.db`, `data/runs/`, `data/mapas/`): prompts, resúmenes, diffs, rutas y el mapa de tus repos (nombres de archivos, rutas, funciones y descripciones). Protegelos con el cifrado de
+7. **Los datos están en claro en disco**, legibles solo por tu usuario (`data/dashboard.db`, `data/runs/`, `data/mapas/`): prompts, resúmenes, diffs, rutas y el mapa de tus repos (nombres de archivos, rutas, funciones y descripciones). Protegelos con el cifrado de
    disco del sistema y no subas copias de seguridad a lugares compartidos.
 8. **Los CLIs de terceros son código de terceros**: Codex, Qwen Code y OpenCode se ejecutan con tu usuario y se confía en ellos; el
    dashboard no los aísla. Los formatos de salida de Qwen Code y OpenCode se implementaron según su documentación y **no se verificaron contra

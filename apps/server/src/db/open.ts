@@ -10,6 +10,7 @@ import { SqliteApprovalRepo } from './repos/approvals';
 import { SqliteAgentStateRepo, SqlitePolicyRepo, SqliteRoleTemplateRepo, SqliteSettingsRepo } from './repos/config';
 import { SqliteRunEventRepo, SqliteRunRepo, SqliteStepRepo, SqliteTaskCommitRepo, SqliteTaskRepo } from './repos/work';
 import { sqliteMigrationsDir } from '../paths';
+import { privateFile, restrictFile } from '../private-files';
 
 export class UnsupportedDriverError extends Error {
   constructor(driver: string) {
@@ -68,6 +69,7 @@ function backupDatabase(sqlite: Database.Database, dbPath: string): string {
   const backupPath = `${dbPath}.bak`;
   rmSync(backupPath, { force: true });
   sqlite.exec(`VACUUM INTO '${backupPath.replaceAll("'", "''")}'`);
+  restrictFile(backupPath);
   return backupPath;
 }
 
@@ -122,7 +124,12 @@ export function openDatabase(options: OpenDatabaseOptions): OpenDatabase {
   if (options.driver !== 'sqlite') throw new UnsupportedDriverError(options.driver);
 
   const inMemory = options.url === ':memory:';
-  if (!inMemory) mkdirSync(dirname(resolve(options.url)), { recursive: true });
+  if (!inMemory) {
+    const path = resolve(options.url);
+    mkdirSync(dirname(path), { recursive: true, mode: 0o700 }); // solo si la crea: una que ya estaba puede ser compartida
+    privateFile(path);
+    for (const suffix of ['-wal', '-shm', '.bak']) restrictFile(`${path}${suffix}`);
+  }
 
   const sqlite = new Database(options.url);
   try {

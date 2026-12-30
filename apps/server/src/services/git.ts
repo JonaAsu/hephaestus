@@ -28,10 +28,11 @@ export interface RepoDiff {
  * al ser invocado POR EL SERVIDOR (que corre sin sandbox y sin pasar por ninguna aprobación):
  *  - core.fsmonitor: programa que git lanza al refrescar el índice;
  *  - core.hooksPath: hooks;
+ *  - log.showSignature: haría correr `gpg.program` al leer un commit firmado;
  *  - core.untrackedCache / core.pager / core.editor: desvíos secundarios.
- * Los filtros clean/smudge (`filter.*`) se esquivan no usando `git add`: ver `snapshotWorkingTree`.
+ * Lo que lleva un nombre que elige el repositorio (filtros y ganchos) se anula en `disarm`.
  */
-const SAFE_CONFIG = ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', '-c', 'core.untrackedCache=false', '-c', 'core.pager=cat', '-c', 'core.editor=true'];
+const SAFE_CONFIG = ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', '-c', 'core.untrackedCache=false', '-c', 'core.pager=cat', '-c', 'core.editor=true', '-c', 'log.showSignature=false', '-c', 'commit.gpgSign=false'];
 
 const GIT_ENV = (extra: Record<string, string> = {}): NodeJS.ProcessEnv => ({
   PATH: process.env['PATH'] ?? '',
@@ -43,16 +44,49 @@ const GIT_ENV = (extra: Record<string, string> = {}): NodeJS.ProcessEnv => ({
   // Ni la configuración global ni la del sistema (el usuario puede tener filtros o hooks propios).
   GIT_CONFIG_NOSYSTEM: '1',
   GIT_CONFIG_GLOBAL: '/dev/null',
+  // Nada de acá usa la red: un objeto que falta es un error, no un pedido al remoto que diga el repositorio (`ext::…`).
+  GIT_NO_LAZY_FETCH: '1',
+  GIT_ALLOW_PROTOCOL: 'none',
   ...extra,
 });
 
+/**
+ * Anula los programas que la configuración del repositorio define con un nombre propio, así que no hay una lista fija
+ * que apagar: filtros (`filter.<x>.clean|smudge|process`, que corren también en `status`, `diff`, `apply` y
+ * `worktree add`) y ganchos (`hook.<x>.command`, git 2.54+; `core.hooksPath` no los frena). Leer la configuración no
+ * ejecuta nada. Va por variables y no con `-c`, que corta mal una clave con `=` en el nombre.
+ */
+async function disarm(cwd: string): Promise<Record<string, string>> {
+  let keys: string[];
+  try {
+    const { stdout } = await execFileAsync('git', ['config', '-z', '--name-only', '--get-regexp', '^(filter|hook)\\.'], { cwd, env: GIT_ENV(), maxBuffer: 16 * 1024 * 1024 });
+    keys = stdout.split('\0').filter((key) => key !== '');
+  } catch (error) {
+    if ((error as { code?: unknown }).code === 1) return {}; // no hay ninguna
+    throw error; // sin saber qué anular no se corre nada
+  }
+  const off = new Map<string, string>();
+  for (const key of keys) {
+    const owner = key.slice(0, key.lastIndexOf('.'));
+    if (key.startsWith('hook.')) off.set(`${owner}.enabled`, 'false');
+    else for (const [name, value] of [['clean', ''], ['smudge', ''], ['process', ''], ['required', 'false']] as const) off.set(`${owner}.${name}`, value);
+  }
+  const env: Record<string, string> = { GIT_CONFIG_COUNT: String(off.size) };
+  [...off].forEach(([key, value], i) => {
+    env[`GIT_CONFIG_KEY_${i}`] = key;
+    env[`GIT_CONFIG_VALUE_${i}`] = value;
+  });
+  return env;
+}
+
 async function git(cwd: string, args: string[], env: Record<string, string> = {}): Promise<string> {
-  const { stdout } = await execFileAsync('git', [...SAFE_CONFIG, ...args], { cwd, env: GIT_ENV(env), maxBuffer: 64 * 1024 * 1024 });
+  const { stdout } = await execFileAsync('git', [...SAFE_CONFIG, ...args], { cwd, env: GIT_ENV({ ...(await disarm(cwd)), ...env }), maxBuffer: 64 * 1024 * 1024 });
   return stdout;
 }
 
 /** Ejecuta git con stdin y devuelve stdout (para `hash-object --stdin-paths` y `update-index --index-info`). */
-function gitWithInput(cwd: string, args: string[], input: string | Buffer, env: Record<string, string> = {}): Promise<string> {
+async function gitWithInput(cwd: string, args: string[], input: string | Buffer, extra: Record<string, string> = {}): Promise<string> {
+  const env = { ...(await disarm(cwd)), ...extra };
   return new Promise((resolveRun, reject) => {
     const child = spawn('git', [...SAFE_CONFIG, ...args], { cwd, env: GIT_ENV(env), stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '';
@@ -111,7 +145,9 @@ export async function ignoredPaths(cwd: string, paths: readonly string[]): Promi
 
 /** Consultas con las rutas tomadas al pie de la letra (`GIT_OPTIONAL_LOCKS=0` ya evita que escriban el índice de paso). */
 const readGit = (cwd: string, args: string[]): Promise<string> => git(cwd, ['--literal-pathspecs', ...args]);
-const DIFF_FLAGS = ['--no-color', '--no-ext-diff', '--no-textconv', '--relative'];
+/** Mirar adentro de un submódulo es correr git con la configuración de ESE repositorio, que nadie anuló. */
+const IGNORE_SUBMODULES = '--ignore-submodules=dirty';
+const DIFF_FLAGS = [IGNORE_SUBMODULES, '--no-color', '--no-ext-diff', '--no-textconv', '--relative'];
 
 export interface WorkingChange {
   ruta: string;
@@ -125,7 +161,7 @@ export interface WorkingChange {
 export async function workingChanges(cwd: string): Promise<WorkingChange[]> {
   const prefix = (await readGit(cwd, ['rev-parse', '--show-prefix'])).trim();
   const relative = (path: string): string => (path.startsWith(prefix) ? path.slice(prefix.length) : path);
-  const tokens = (await readGit(cwd, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', '.'])).split('\0');
+  const tokens = (await readGit(cwd, ['status', '--porcelain=v1', '-z', '--untracked-files=all', IGNORE_SUBMODULES, '--', '.'])).split('\0');
   const changes: WorkingChange[] = [];
   for (let i = 0; i < tokens.length; i += 1) {
     const token = tokens[i]!;
@@ -299,10 +335,11 @@ export async function diffSnapshots(base: RepoSnapshot, despues: RepoSnapshot, o
 
   out.write(`# ===== repositorio: ${base.raiz} =====\n`);
   let lineas = 0;
+  const env = GIT_ENV(await disarm(base.raiz));
   await new Promise<void>((resolveStream, reject) => {
     const child = spawn('git', [...SAFE_CONFIG, 'diff', '--no-color', '--no-ext-diff', '--no-textconv', base.arbol, despues.arbol], {
       cwd: base.raiz,
-      env: GIT_ENV(),
+      env,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     child.stdout.on('data', (chunk: Buffer) => {

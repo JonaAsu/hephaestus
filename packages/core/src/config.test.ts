@@ -62,7 +62,7 @@ describe('parseAgentsConfig', () => {
 
   it('exige que envKey sea un NOMBRE de variable, no un valor (anti-secreto en el JSON)', () => {
     const bad = {
-      agentes: [{ id: 'a', tipo: 'qwen', nombre: 'A', auth: { envKey: 'sk-live-abc123' } }],
+      agentes: [{ id: 'a', tipo: 'qwen', nombre: 'A', auth: { envKey: 'sk-live-abc123' } }], // gitleaks:allow (valor ficticio)
     };
     expect(() => parseAgentsConfig(bad)).toThrow(/nombre de variable de entorno/);
   });

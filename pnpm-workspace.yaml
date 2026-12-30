@@ -19,4 +19,5 @@ allowBuilds:
 # Parches de seguridad sobre dependencias transitivas (pnpm audit). Quitar cuando el padre ya traiga la versión corregida.
 overrides:
   body-parser: ^2.4.0
+  minimatch: ^11.0.22
   "@esbuild-kit/core-utils>esbuild": ^0.25.0

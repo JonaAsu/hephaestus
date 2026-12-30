@@ -1,5 +1,8 @@
 # Falsos positivos revisados a mano: valores ficticios de los tests de redacción y de entorno (no son secretos).
-# Uno por huella (archivo:regla:línea), así un secreto real nuevo en un test se sigue detectando.
+# Uno por huella (archivo:regla:línea), así un secreto real nuevo en un test se sigue detectando. Los nuevos se marcan en
+# su línea con `gitleaks:allow`, que no se desfasa al mover el código; lo de acá queda por los commits viejos.
+apps/server/src/adapters.test.ts:generic-api-key:120
+packages/core/src/config.test.ts:generic-api-key:65
 apps/server/src/adapters.test.ts:generic-api-key:111
 apps/server/src/services/approval-service.test.ts:curl-auth-header:250
 apps/server/src/services/run-service.test.ts:generic-api-key:244

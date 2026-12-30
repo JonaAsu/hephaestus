@@ -16,6 +16,7 @@ import { RunEventBus } from './events/bus';
 import { buildApp } from './http/app';
 import { AccessControl, loadOrCreateAccessToken, loadOrCreateSecret } from './http/access';
 import { isPortFree } from './port';
+import { privateDir } from './private-files';
 import { createRuntime } from './runtime';
 import { OPENAI_PRICES_URL } from './services/openai-prices';
 import { appDir, homeDir } from './paths';
@@ -100,6 +101,10 @@ async function main(): Promise<void> {
     }
     return values.filter((v): v is string => v !== undefined && v.length >= 8);
   };
+
+  // Lo que se guarda junto a la base también es privado (y lo que ya estaba, de versiones anteriores, se corrige).
+  const dataDir = env.databaseUrl === ':memory:' ? null : dirname(env.databaseUrl);
+  if (dataDir !== null) for (const name of ['runs', 'mapas', 'copias', 'adjuntos']) privateDir(resolve(dataDir, name));
 
   const runtime = createRuntime({
     uow,

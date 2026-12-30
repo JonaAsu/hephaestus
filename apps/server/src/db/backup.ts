@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import Database from 'better-sqlite3';
+import { privateFile } from '../private-files';
 
 const BACKUP_NAME = /^dashboard-\d{8}-\d{6}\.db$/;
 
@@ -33,13 +34,14 @@ export async function backupDatabase(dbPath: string, destDir: string, options: {
 
   const dir = resolve(destDir);
   if (dir === dirname(source) && basename(source).match(BACKUP_NAME)) throw new Error('El destino no puede ser la carpeta de la propia base si se llama como una copia.');
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
 
   const target = join(dir, backupFileName(options.now ?? new Date()));
   if (existsSync(target)) throw new Error(`Ya existe una copia con ese nombre: ${target} (esperá un segundo y repetí).`);
 
   const db = new Database(source, { readonly: true, fileMustExist: true });
   try {
+    privateFile(target);
     await db.backup(target);
   } finally {
     db.close();
